@@ -1,0 +1,1440 @@
+
+/* ALAPBEÁLLÍTÁSOK */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: 'Quicksand', sans-serif;
+
+    /* A saját háttérképed */
+    background-image:
+        linear-gradient(
+            rgba(20, 0, 8, 0.30),
+            rgba(20, 0, 8, 0.30)
+        ),
+        url("background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+}
+
+
+/* TELJES KÉPERNYŐS ELRENDEZÉS */
+
+.main-container {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 24px 16px;
+}
+
+
+/* KÖZÉPSŐ KÁRTYA */
+
+.love-card {
+    position: relative;
+
+    width: min(100%, 330px);
+
+    /* FONTOS: pontosan 3:4 szélesség-magasság arány */
+    aspect-ratio: 3 / 4;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 32px 24px;
+
+    text-align: center;
+
+    /* Áttetsző, elmosódott üveghatás */
+    background: rgba(100, 15, 35, 0.22);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    /* Piros, finoman világító keret */
+    border: 1.5px solid rgba(255, 55, 90, 0.85);
+
+    border-radius: 32px;
+
+    box-shadow:
+        0 0 15px rgba(255, 25, 75, 0.16),
+        0 0 35px rgba(255, 25, 75, 0.10),
+        inset 0 0 25px rgba(255, 70, 110, 0.06);
+
+    overflow: hidden;
+}
+
+
+/* APRÓ RÓZSASZÍN SZÍV */
+
+.heart {
+    color: #ff8fcb;
+
+    font-size: 27px;
+    line-height: 1;
+
+    margin-bottom: 26px;
+
+    text-shadow:
+        0 0 5px #ff8fcb,
+        0 0 12px #ff4fb7,
+        0 0 24px rgba(255, 55, 180, 0.75);
+
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+
+/* FŐCÍM */
+
+.love-card h1 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(29px, 7vw, 43px);
+    font-weight: 600;
+
+    line-height: 1.12;
+    letter-spacing: 1.5px;
+
+    color: #ff79c6;
+
+    text-shadow:
+        0 0 5px rgba(255, 105, 195, 0.95),
+        0 0 12px rgba(255, 55, 170, 0.8),
+        0 0 25px rgba(255, 20, 140, 0.65),
+        0 0 45px rgba(255, 20, 140, 0.35);
+}
+
+
+/* A SORS ÍRTA, A SZÍV RENDEZTE */
+
+.subtitle {
+    margin-top: 18px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    letter-spacing: 1.1px;
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, 0.95);
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+
+
+/* START GOMB */
+
+.start-button {
+    margin-top: auto;
+
+    width: 100%;
+    min-height: 50px;
+
+    padding: 13px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    font-family: 'Quicksand', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+
+    color: #fff2f7;
+
+    background: rgba(170, 20, 55, 0.30);
+
+    border: 1px solid rgba(255, 105, 140, 0.85);
+    border-radius: 50px;
+
+    box-shadow:
+        0 0 12px rgba(255, 40, 90, 0.14),
+        inset 0 0 12px rgba(255, 70, 120, 0.06);
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* GOMB HOVER EFFEKT */
+
+.start-button:hover {
+    background: rgba(210, 25, 75, 0.55);
+
+    box-shadow:
+        0 0 15px rgba(255, 40, 100, 0.35),
+        0 0 28px rgba(255, 40, 100, 0.18);
+
+    transform: translateY(-2px);
+}
+
+
+/* GOMBON LÉVŐ SZÍV */
+
+.arrow {
+    font-size: 18px;
+    line-height: 1;
+
+    color: #ff9acb;
+
+    text-shadow: 0 0 8px rgba(255, 80, 180, 0.8);
+}
+
+
+/* SZÍV ANIMÁCIÓ */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+
+/* KISEBB TELEFONOK */
+
+@media (max-width: 380px) {
+    .love-card {
+        padding: 25px 18px;
+        border-radius: 27px;
+    }
+
+    .heart {
+        margin-bottom: 20px;
+    }
+
+    .love-card h1 {
+        letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 0.6px;
+    }
+
+    .start-button {
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+}
+
+
+/* =================================
+   KÖZÖS EMLÉKEK - GALÉRIAOLDAL
+================================= */
+
+body.gallery-mode {
+    background: #ffffff;
+    background-image: none;
+    color: #292020;
+}
+
+
+/* GALÉRIA OLDAL */
+
+.gallery-page {
+    min-height: 100vh;
+    padding: 55px 6% 70px;
+    background: #ffffff;
+}
+
+.gallery-page[hidden] {
+    display: none;
+}
+
+
+/* GALÉRIA CÍME */
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.gallery-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 600;
+    color: #a52d4f;
+    letter-spacing: 1px;
+}
+
+.gallery-header p {
+    margin-top: 10px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 14px;
+    color: #8b777d;
+    letter-spacing: 1px;
+}
+
+
+/* A 6 POLAROID ELRENDEZÉSE */
+
+.polaroid-gallery {
+    width: min(100%, 1000px);
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 38px 30px;
+    align-items: start;
+}
+
+
+/* POLAROID KÁRTYA */
+
+.polaroid {
+    background: #ffffff;
+
+    padding: 10px 10px 0;
+
+    border: 1px solid #eeeeee;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.09),
+        0 12px 25px rgba(0, 0, 0, 0.04);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* KÉP A FEHÉR KERETBEN */
+
+.polaroid img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+
+    background: #f5f0f1;
+}
+
+
+/* VASTAGABB ALSÓ KERET - DÁTUM */
+
+.photo-date {
+    min-height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 4px;
+
+    font-family: 'Quicksand', sans-serif;
+    font-size: clamp(10px, 1.5vw, 13px);
+    font-weight: 600;
+
+    color: #75414e;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+
+/* FINOM MOZGÁS EGÉRREL */
+
+@media (hover: hover) {
+    .polaroid:hover {
+        transform: translateY(-5px) rotate(-1deg);
+
+        box-shadow:
+            0 8px 18px rgba(0, 0, 0, 0.11),
+            0 18px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    .polaroid:nth-child(even):hover {
+        transform: translateY(-5px) rotate(1deg);
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 700px) {
+    .gallery-page {
+        padding: 40px 5% 50px;
+    }
+
+    .gallery-header {
+        margin-bottom: 32px;
+    }
+
+    .polaroid-gallery {
+        gap: 25px 18px;
+    }
+
+    .polaroid {
+        padding: 7px 7px 0;
+    }
+
+    .photo-date {
+        min-height: 45px;
+        letter-spacing: 0;
+    }
+}
+
+
+/* KISEBB TELEFON */
+
+@media (max-width: 450px) {
+    .gallery-page {
+        padding: 35px 12px 45px;
+    }
+
+    .polaroid-gallery {
+        gap: 22px 12px;
+    }
+
+    .polaroid {
+        padding: 5px 5px 0;
+    }
+
+    .photo-date {
+        min-height: 42px;
+        font-size: 9px;
+        padding: 6px 1px;
+    }
+}
+
+
+/* TOVÁBB GOMB A GALÉRIA ALATT */
+
+.gallery-next {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.next-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 14px 38px;
+
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: #ffffff;
+    background: #b82042;
+
+    border: 1px solid #d94362;
+    border-radius: 50px;
+
+    box-shadow: 0 4px 15px rgba(184, 32, 66, 0.22);
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.next-button span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.next-button:hover {
+    background: #d12d51;
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 20px rgba(184, 32, 66, 0.30);
+}
+
+
+/* HOW IT ALL BEGAN - AZ ELSŐ TALÁLKOZÁSUNK */
+
+.story-page {
+    min-height: 100vh;
+    padding: 35px 7% 60px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.story-heading {
+    text-align: center;
+    font-size: 32px;
+    color: #e75480;
+    margin: 10px 0 55px;
+    font-weight: 700;
+}
+
+.first-meet {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.first-meet-photo {
+    flex: 0 0 48%;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.first-meet-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.first-meet-content {
+    flex: 1;
+}
+
+.story-date {
+    display: inline-block;
+    background: #ffd6e5;
+    color: #b83265;
+    padding: 10px 17px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.first-meet-content h3 {
+    font-size: 27px;
+    color: #d94678;
+    margin: 0 0 12px;
+}
+
+.first-meet-content p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #666;
+    margin: 0;
+}
+
+/* Telefonos megjelenés */
+
+@media (max-width: 600px) {
+    .story-page {
+        padding: 28px 6% 45px;
+    }
+
+    .story-heading {
+        font-size: 27px;
+        margin-bottom: 35px;
+    }
+
+    .first-meet {
+        gap: 18px;
+        align-items: flex-start;
+    }
+
+    .first-meet-photo {
+        flex: 0 0 46%;
+    }
+
+    .first-meet-photo img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .story-date {
+        font-size: 11px;
+        padding: 8px 10px;
+        margin-bottom: 12px;
+    }
+
+    .first-meet-content h3 {
+        font-size: 20px;
+    }
+
+    .first-meet-content p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+}
+
+
+/* MÁSODIK EMLÉK - TÜKÖR ELRENDEZÉS */
+
+.second-meet {
+    margin-top: 55px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* A két kép azonos méretű marad */
+.first-meet-photo {
+    flex: 0 0 48%;
+}
+
+.first-meet-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* A második emléknél a szöveg kerül balra */
+.second-meet .first-meet-content {
+    flex: 1;
+}
+
+.second-meet .first-meet-photo {
+    flex: 0 0 48%;
+}
+
+/* Telefonon is maradjon rendezett az elrendezés */
+@media (max-width: 600px) {
+    .second-meet {
+        margin-top: 38px;
+    }
+
+    .second-meet .first-meet-photo {
+        flex: 0 0 46%;
+    }
+}
+
+
+/* VISSZA GOMBOK */
+
+.gallery-back {
+    max-width: 850px;
+    margin: 25px auto 0;
+    text-align: left;
+}
+
+.back-button {
+    background: #e75480;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: #d63d70;
+    transform: translateY(-2px);
+}
+
+
+/* QR KÓDOS ÜZENETEK OLDALA */
+
+.messages-page {
+    min-height: 100vh;
+    padding: 35px 5% 55px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.messages-heading {
+    text-align: center;
+    font-size: 32px;
+    color: #e75480;
+    margin: 10px 0 45px;
+}
+
+/* Öt kép, három felül és kettő középen alul */
+
+.messages-gallery {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 28px 20px;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.message-card {
+    grid-column: span 2;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(220, 100, 140, 0.13);
+}
+
+.message-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1.414;
+    object-fit: contain;
+    border-radius: 14px;
+}
+
+/* Az alsó két kép középre kerül */
+
+.message-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.message-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+/* Navigáció */
+
+.message-navigation {
+    max-width: 950px;
+    margin: 45px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.message-navigation .gallery-back,
+.message-navigation .gallery-next {
+    margin: 0;
+}
+
+/* Mobilos elrendezés */
+
+@media (max-width: 600px) {
+    .messages-page {
+        padding: 28px 5% 40px;
+    }
+
+    .messages-heading {
+        font-size: 25px;
+        margin-bottom: 30px;
+    }
+
+    .messages-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+    }
+
+    .message-card,
+    .message-card:nth-child(4) {
+        grid-column: auto;
+    }
+
+    .message-card:nth-child(5) {
+        grid-column: 1 / -1;
+        width: calc(50% - 6px);
+        justify-self: center;
+    }
+
+    .message-navigation {
+        margin-top: 35px;
+    }
+}
+
+
+/* KAPARÓS ÜZENET OLDAL */
+
+.scratch-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 55px 20px 45px;
+    background: linear-gradient(135deg, #fff5f8, #ffe8ef, #fff7f9);
+    position: relative;
+    overflow: hidden;
+}
+
+.scratch-heading {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 35px;
+}
+
+.scratch-small-title {
+    color: #c77b96;
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.scratch-heading h2 {
+    color: #c94f7b;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 0 0 12px;
+}
+
+.scratch-heading p {
+    color: #987080;
+    font-size: 14px;
+}
+
+.scratch-card {
+    width: 100%;
+    max-width: 480px;
+    min-height: 330px;
+    margin: 0 auto;
+    position: relative;
+    box-sizing: border-box;
+    padding: 22px;
+    background: linear-gradient(145deg, #fff, #fff0f5);
+    border: 1px solid #f4c8d7;
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(190, 95, 130, 0.16);
+    overflow: hidden;
+}
+
+.scratch-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #d58aa4;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.scratch-message {
+    text-align: center;
+    padding: 35px 10px 20px;
+    color: #805568;
+}
+
+.scratch-heart {
+    color: #e36b91;
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.scratch-message h3 {
+    color: #c94f7b;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    line-height: 1.4;
+    margin: 0 auto 18px;
+    max-width: 350px;
+}
+
+.scratch-message p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 auto;
+    max-width: 370px;
+}
+
+.scratch-signature {
+    color: #c94f7b;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    margin-top: 22px;
+}
+
+#scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+    border-radius: 24px;
+}
+
+.scratch-hint {
+    text-align: center;
+    color: #bd7992;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.scratch-decoration {
+    position: absolute;
+    color: rgba(218, 116, 153, 0.25);
+    font-size: 65px;
+}
+
+.decoration-one {
+    top: 180px;
+    left: 7%;
+}
+
+.decoration-two {
+    top: 390px;
+    right: 8%;
+}
+
+.decoration-three {
+    bottom: 100px;
+    left: 12%;
+}
+
+.scratch-navigation {
+    max-width: 950px;
+    margin: 45px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ZÁRÓOLDAL */
+
+.scratch-finish-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #fff5f8, #ffe5ed);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.finish-heart {
+    color: #e36b91;
+    font-size: 75px;
+    animation: heartBeat 1.5s infinite;
+}
+
+.finish-small {
+    color: #bd7992;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+.scratch-finish-page h2 {
+    color: #c94f7b;
+    font-family: Georgia, serif;
+    font-size: 34px;
+}
+
+.scratch-finish-page > p:not(.finish-small) {
+    color: #987080;
+    line-height: 1.8;
+    max-width: 400px;
+    margin-bottom: 35px;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+@media (max-width: 600px) {
+    .scratch-page {
+        padding: 40px 16px;
+    }
+
+    .scratch-heading h2 {
+        font-size: 27px;
+    }
+
+    .scratch-heading p {
+        line-height: 1.6;
+    }
+
+    .scratch-card {
+        min-height: 350px;
+        padding: 18px;
+    }
+
+    .scratch-message {
+        padding-top: 40px;
+    }
+
+    .scratch-message h3 {
+        font-size: 21px;
+    }
+
+    .scratch-message p {
+        font-size: 13px;
+    }
+
+    .scratch-navigation {
+        margin-top: 35px;
+    }
+}
+
+
+
+
+/* A MI TÖRTÉNETÜNK OLDAL */
+
+.story-messages-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 38px 5% 35px;
+    background: linear-gradient(135deg, #fff8fa, #ffedf3);
+}
+
+.story-messages-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.story-messages-heading > span {
+    color: #c77b96;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.story-messages-heading h2 {
+    color: #c94f7b;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.story-messages-heading p {
+    color: #987080;
+    font-size: 13px;
+}
+
+.story-first-row {
+    max-width: 1000px;
+    margin: 0 auto 38px;
+    display: grid;
+    grid-template-columns: 0.8fr 1.4fr;
+    gap: 38px;
+    align-items: center;
+}
+
+.first-message-block {
+    text-align: center;
+    max-width: 290px;
+    margin: 0 auto;
+}
+
+.story-photo-frame {
+    background: white;
+    padding: 9px;
+    border: 1px solid #f1d4df;
+    border-radius: 13px;
+    box-shadow: 0 6px 20px rgba(190, 95, 130, 0.12);
+    overflow: hidden;
+}
+
+.story-photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.phone-frame {
+    width: 100%;
+    max-width: 190px;
+    margin: 0 auto;
+}
+
+.phone-frame img {
+    height: auto;
+}
+
+.story-date-label {
+    color: #c77b96;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-top: 16px;
+}
+
+.first-message-block h3 {
+    color: #bd527b;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 9px 0;
+}
+
+.first-message-block p {
+    color: #8d6b79;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.wide-photo-frame {
+    width: 100%;
+    box-sizing: border-box;
+    aspect-ratio: 16 / 9;
+}
+
+.wide-photo-frame img {
+    object-fit: cover;
+}
+
+.wide-photo-caption {
+    color: #bd7992;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.wide-photo-caption span {
+    color: #e17b9e;
+}
+
+/* KÉT SCREENSHOT EGYMÁS MELLETT */
+
+.story-message-section {
+    max-width: 850px;
+    margin: 0 auto 35px;
+}
+
+.story-section-heading {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.story-section-heading > span {
+    display: block;
+    color: #d28ba5;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.story-section-heading h3 {
+    color: #bd527b;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin: 0;
+}
+
+.future-screenshots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: start;
+}
+
+.future-screenshots .story-photo-frame {
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.future-screenshots img {
+    width: 100%;
+    height: auto;
+}
+
+/* ALSÓ HÁROM SCREENSHOT */
+
+.final-message-section {
+    margin-bottom: 0;
+}
+
+.three-message-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 22px;
+    align-items: center;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.small-message-frame {
+    width: 100%;
+    max-width: 190px;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.small-message-frame img {
+    width: 100%;
+    height: auto;
+}
+
+.main-message-frame {
+    width: 100%;
+    max-width: 230px;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.main-message-frame img {
+    width: 100%;
+    height: auto;
+}
+
+.story-messages-navigation {
+    max-width: 1000px;
+    margin: 32px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* TELEFONOS MEGJELENÉS */
+
+@media (max-width: 650px) {
+    .story-messages-page {
+        padding: 30px 15px;
+    }
+
+    .story-messages-heading h2 {
+        font-size: 27px;
+    }
+
+    .story-first-row {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .first-message-block {
+        max-width: 310px;
+    }
+
+    .phone-frame {
+        max-width: 170px;
+    }
+
+    .wide-photo-frame {
+        aspect-ratio: 16 / 9;
+    }
+
+    .story-section-heading h3 {
+        font-size: 18px;
+    }
+
+    .future-screenshots {
+        gap: 10px;
+    }
+
+    .three-message-layout {
+        gap: 8px;
+        grid-template-columns: 1fr 1.15fr 1fr;
+    }
+
+    .small-message-frame {
+        max-width: 100%;
+        padding: 5px;
+    }
+
+    .main-message-frame {
+        max-width: 100%;
+        padding: 6px;
+    }
+
+    .story-messages-navigation {
+        margin-top: 25px;
+    }
+}
+
+/* REJTETT OLDAL */
+
+.story-messages-page[hidden] {
+    display: none !important;
+}
+
+
+
+.story-date {
+    display: block;
+    width: fit-content;
+    margin: 8px auto 20px;
+    text-align: center;
+    background: #fce8ee;
+    padding: 8px 16px;
+    border-radius: 12px;
+}
+
+
+
+
+
+
+
+
+/* UTOLSÓ OLDAL - SCRAPBOOK LEVÉL */
+
+.final-scrapbook-page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 65px 20px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f9e9ed, #f8f0e8, #f5e2e8);
+}
+
+.final-scrapbook-page[hidden] {
+    display: none !important;
+}
+
+.final-letter {
+    position: relative;
+    width: min(720px, 100%);
+    box-sizing: border-box;
+    padding: 55px 65px 35px;
+    background: #fffaf0;
+    color: #765b5c;
+    border: 1px solid #eadbd0;
+    border-radius: 3px;
+    box-shadow: 0 12px 35px rgba(111, 72, 78, 0.16);
+    transform: rotate(-0.5deg);
+}
+
+.final-tape {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    width: 115px;
+    height: 29px;
+    background: rgba(232, 179, 190, 0.65);
+    border-left: 1px dashed rgba(255,255,255,0.8);
+    border-right: 1px dashed rgba(255,255,255,0.8);
+}
+
+.final-letter-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: #c58c9b;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+}
+
+.final-letter h2 {
+    text-align: center;
+    color: #a96f80;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    margin: 0 0 22px;
+}
+
+.final-divider {
+    text-align: center;
+    color: #d3a1ac;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.final-letter-text {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #755d5b;
+}
+
+.final-letter-text p {
+    margin-bottom: 23px;
+}
+
+.final-love-line {
+    text-align: center;
+    color: #ad7182;
+    margin-top: 32px;
+    font-size: 17px;
+}
+
+.final-heart {
+    text-align: center;
+    color: #d99baa;
+    font-size: 23px;
+    margin-top: 28px;
+}
+
+.final-letter-bottom {
+    text-align: center;
+    color: #c18d9a;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 22px;
+}
+
+.final-decoration {
+    position: absolute;
+    color: #d49baa;
+    opacity: 0.65;
+    font-size: 35px;
+}
+
+.final-decoration-one {
+    top: 12%;
+    left: 12%;
+    transform: rotate(-15deg);
+}
+
+.final-decoration-two {
+    top: 22%;
+    right: 13%;
+    font-size: 28px;
+}
+
+.final-decoration-three {
+    bottom: 15%;
+    right: 12%;
+    transform: rotate(15deg);
+}
+
+.final-navigation {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* TELEFONOS MEGJELENÉS */
+
+@media (max-width: 650px) {
+    .final-scrapbook-page {
+        padding: 45px 15px 25px;
+    }
+
+    .final-letter {
+        padding: 45px 25px 28px;
+    }
+
+    .final-letter h2 {
+        font-size: 25px;
+    }
+
+    .final-letter-text {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .final-decoration {
+        font-size: 24px;
+    }
+}

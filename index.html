@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A mi szerelmi történetünk ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div id="password-screen" style="
+    position: fixed; inset: 0; z-index: 999999;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px; box-sizing: border-box;
+    background: linear-gradient(135deg, #fff4f8, #f8e4ed);
+    font-family: 'Quicksand', sans-serif; text-align: center;">
+    <form id="password-form" style="
+        width: 100%; max-width: 360px; padding: 36px 26px;
+        box-sizing: border-box; border-radius: 24px;
+        background: rgba(255,255,255,.94);
+        box-shadow: 0 12px 40px rgba(150,80,110,.14);">
+        <div style="font-size: 38px; color: #c77b9d; margin-bottom: 12px;">♡</div>
+        <h2 style="color: #81566b; margin: 0 0 10px;">Mielőtt belépsz…</h2>
+        <p style="color: #98778a; margin: 0 0 22px;">Add meg a jelszót a belépéshez. ♡</p>
+        <input id="password-input" type="password" placeholder="Jelszó"
+            autocomplete="current-password" required
+            style="width: 100%; box-sizing: border-box; padding: 13px 15px;
+            border: 1px solid #e8cbd8; border-radius: 12px; outline: none;
+            font: inherit; margin-bottom: 14px; text-align: center;">
+        <button type="submit" style="
+            width: 100%; padding: 13px; border: 0; border-radius: 12px;
+            background: #c77b9d; color: white; font: 700 15px 'Quicksand', sans-serif;
+            cursor: pointer;">Belépés ♡</button>
+        <p id="password-error" role="alert"
+            style="min-height: 20px; color: #b94d70; font-size: 13px; margin: 14px 0 0;"></p>
+    </form>
+</div>
+
+<div id="protected-content" style="display: none;">
+
+
+
+
+
+    <main class="main-container">
+
+        <section class="love-card">
+
+            <div class="heart">♥</div>
+
+            <h1>A mi szerelmi<br>történetünk</h1>
+
+            <p class="subtitle">
+                A sors írta, a szív rendezte
+            </p>
+
+            
+            <button class="start-button" id="start-button" type="button">
+                Kezdődjön a közös utunk
+               <span class="arrow">♡</span>
+            </button>
+
+
+        </section>
+
+    </main>
+
+    
+<!-- KÖZÖS EMLÉKEK GALÉRIÁJA -->
+
+<section class="gallery-page" id="gallery-page" hidden>
+
+    <header class="gallery-header">
+        <h2>A mi emlékeink</h2>
+        <p>Hat pillanat, ezer érzés. ♡</p>
+    </header>
+
+    <div class="polaroid-gallery">
+
+        <div class="polaroid">
+            <img src="memory1.jpg" alt="Közös emlékünk 1">
+            <p class="photo-date">2026. 9. 13.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="memory2.jpg" alt="Közös emlékünk 2">
+            <p class="photo-date">2026. 8. 9.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="memory3.jpg" alt="Közös emlékünk 3">
+            <p class="photo-date">2026. 8. 1.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="memory4.jpg" alt="Közös emlékünk 4">
+            <p class="photo-date">2026. 7. 14.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="memory5.jpg" alt="Közös emlékünk 5">
+            <p class="photo-date">2026. 7. 15.</p>
+        </div>
+
+        <div class="polaroid">
+            <img src="memory6.jpg">
+            <p class="photo-date">2026. 7. 28.</p>
+        </div>
+
+    </div>
+
+    <div class="gallery-back">
+         <button class="back-button" type="button">← Vissza</button>
+    </div>
+
+    <div class="gallery-next">
+        <button class="next-button" type="button">
+            Tovább <span>→</span>
+        </button>
+    </div>
+
+</section>
+
+
+<section class="story-page" id="story-page" hidden>
+    <h2 class="story-heading">Ahogy minden elkezdődött</h2>
+
+
+    <div class="first-meet">
+        <div class="first-meet-photo">
+            <img src="first-meet.jpg" alt="Az első találkozásunk">
+        </div>
+
+        <div class="first-meet-content">
+            <div class="story-date">2025. 9. 16.</div>
+
+            <h3>Az első találkozásunk</h3>
+
+            <p>
+                Az a nap, amikor először láttuk egymást személyesen.
+                Igazi pillangók voltak a hasunkban. ♡
+            </p>
+        </div>
+    </div>
+
+
+    <div class="first-meet second-meet">
+        <div class="first-meet-content">
+            <div class="story-date">2026. 2. 17.
+            </div>
+
+            <h3>Egymásba szerettünk</h3>
+
+            <p>
+                A felfedezések, a nevetés és az egymáshoz való
+                napról napra közelebb kerülés időszaka. ♡
+            </p>
+        </div>
+
+        <div class="first-meet-photo">
+            <img src="falling-in-love.jpg" alt="Egy közös emlékünk">
+        </div>
+    </div>
+
+    <div class="gallery-back">
+        <button class="back-button" type="button">← Vissza</button>
+    </div>
+
+
+    <div class="gallery-next">
+        <button class="next-button story-next-button" type="button">
+            Tovább <span>→</span>
+        </button>
+    </div>
+
+
+</section>
+
+
+<section class="messages-page" id="messages-page" hidden>
+
+    <h2 class="messages-heading">Mindig van egy üzenetem neked ♡</h2>
+
+    <div class="messages-gallery">
+
+        <div class="message-card">
+            <img src="bizonytalan.png" alt="Első QR-kódos üzenet">
+        </div>
+
+        <div class="message-card">
+            <img src="aludni.png" alt="Második QR-kódos üzenet">
+        </div>
+
+        <div class="message-card">
+            <img src="hianyzok.png" alt="Harmadik QR-kódos üzenet">
+        </div>
+
+        <div class="message-card">
+            <img src="rossznap.png" alt="Negyedik QR-kódos üzenet">
+        </div>
+
+        <div class="message-card">
+            <img src="osszevesztunk.png" alt="Ötödik QR-kódos üzenet">
+        </div>
+
+    </div>
+
+    <div class="message-navigation">
+        <div class="gallery-back">
+            <button class="back-button" type="button">← Vissza</button>
+        </div>
+
+        <div class="gallery-next">
+            <button class="next-button" type="button">
+                Tovább <span>→</span>
+            </button>
+        </div>
+    </div>
+
+</section>
+
+
+<section class="scratch-page" id="scratch-page" hidden>
+
+    <div class="scratch-decoration decoration-one">♡</div>
+    <div class="scratch-decoration decoration-two">✧</div>
+    <div class="scratch-decoration decoration-three">♡</div>
+
+    <div class="scratch-heading">
+        <div class="scratch-small-title">CSAK NEKED, SZERETETTEL</div>
+        <h2>Egy üzenet csak neked…</h2>
+        <p>Van valami, amit szeretnék elmondani. Kapard le, és megtalálod. ♡</p>
+    </div>
+
+    <div class="scratch-card">
+        <div class="scratch-card-top">
+            <span>♡</span>
+            <span>OUR LITTLE SECRET</span>
+            <span>♡</span>
+        </div>
+
+        <div class="scratch-message">
+            <div class="scratch-heart">♥</div>
+            <h3>Te vagy a legszebb dolog az életemben.</h3>
+            <p>
+                Köszönöm, hogy az életem része vagy.
+                Hogy annyi szép pillanatot adtál nekem,
+                és hogy veled olyan emlékeket gyűjthetek,
+                amiket mindig magammal viszek.
+                Nem tudom, mit hoz a jövő, de azt igen,
+                hogy szeretnék még rengeteg közös pillanatot
+                megélni veled. Szeretlek. ♡
+            </p>
+            <div class="scratch-signature">Örökké a tiéd ♡</div>
+        </div>
+
+        <canvas id="scratch-canvas"></canvas>
+    </div>
+
+    <p class="scratch-hint">♡ Húzd végig az ujjad vagy a kurzorod a felületen ♡</p>
+
+    <div class="scratch-navigation">
+        <button class="back-button scratch-back-button" type="button">
+            ← Vissza
+        </button>
+
+        <button class="next-button scratch-next-button" type="button">
+            Tovább <span>→</span>
+        </button>
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<section class="story-messages-page" id="story-messages-page" hidden>
+
+    <div class="story-messages-heading">
+        <span>AHOGY MINDEN ELKEZDŐDÖTT</span>
+        <h2>A mi történetünk ♡</h2>
+        <p>Néhány üzenet, néhány pillanat… és egy történet, ami a miénk.</p>
+    </div>
+
+    <!-- ELSŐ RÉSZ -->
+    <div class="story-first-row">
+
+        <div class="first-message-block">
+            <div class="story-photo-frame phone-frame">
+                <img src="first-message.png" alt="Az első üzenetem">
+            </div>
+
+            <div class="story-date-label">2025. JÚNIUS 23.</div>
+            <h3>Minden egy üzenettel kezdődött…</h3>
+            <p>
+                Akkor még nem tudtam, hogy egy ilyen egyszerű
+                üzenet egyszer ennyire sokat fog jelenteni.
+                Milyen jó, hogy végül írtam neked. ♡
+            </p>
+        </div>
+
+        <div class="wide-memory-block">
+            <div class="story-photo-frame wide-photo-frame">
+                <img src="couple-wide.jpeg" alt="Egy közös pillanatunk">
+            </div>
+            <div class="wide-photo-caption">
+                <span>♡</span> Egy emlék a sok közül
+                <p class="story-date">2026. OKTÓBER 3.</p>                    
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MÁSODIK RÉSZ -->
+    <div class="story-message-section">
+        <div class="story-section-heading">
+            
+            <h3>Egy kérdés, ami sok mindent megváltoztatott…</h3>
+        </div>
+
+        <div class="future-screenshots">
+            <div class="story-photo-frame">
+                <img src="davv.png" alt="Egy fontos beszélgetésünk első része">
+            </div>
+        
+
+            <div class="story-photo-frame">
+                <img src="davv1.png" alt="Egy fontos beszélgetésünk második része">
+            </div>
+            <p class="story-date" style="text-align: center;">2025. NOVEMBER 5.</p>
+        </div>
+    </div>
+
+    <!-- HARMADIK RÉSZ -->
+    <div class="story-message-section final-message-section">
+        <div class="story-section-heading">
+            
+            <h3>Minden egyes szóval beléd szerettem</h3>
+        </div>
+
+        <div class="three-message-layout">
+
+            <div class="story-photo-frame small-message-frame">
+                <img src="msg.jpeg" alt="Üzenetrészletek">
+            </div>
+
+            <div class="story-photo-frame main-message-frame">
+                <img src="msssg.png" alt="Egy fontos beszélgetésünk">
+            </div>
+
+            <div class="story-photo-frame small-message-frame">
+                <img src="mssss.jpeg" alt="További üzenetrészletek">
+            </div>
+
+        </div>
+    </div>
+
+    <div class="story-messages-navigation">
+        <button class="back-button story-messages-back" type="button">
+            ← Vissza
+        </button>
+
+        <button class="next-button story-messages-next" type="button">
+            Tovább <span>→</span>
+        </button>
+    </div>
+
+</section>
+
+
+
+
+
+
+
+<section class="scratch-finish-page final-scrapbook-page" id="scratch-finish-page" hidden>
+
+    <div class="final-decoration final-decoration-one">♡</div>
+    <div class="final-decoration final-decoration-two">✧</div>
+    <div class="final-decoration final-decoration-three">♡</div>
+
+    <div class="final-letter">
+
+        <div class="final-tape"></div>
+
+        <div class="final-letter-top">
+            <span>♡</span>
+            <span>A LITTLE LETTER FOR YOU</span>
+            <span>♡</span>
+        </div>
+
+        <h2>És ez még csak a kezdet… ♡</h2>
+
+        <div class="final-divider">✧ ───── ♡ ───── ✧</div>
+
+        <div class="final-letter-text">
+
+            <p>Ha végignézted az egészet, remélem kicsit te is újra átélted mind amit együtt megéltünk.</p>
+
+            <p>Néha belegondolok milyen különös hogy egyetlen üzenetből valami ennyire fontos dolog történhet. Akkor még egyikünk sem tudta mennyi emlék, nevetés, ölelés és közös pillanat vár ránk.</p>
+
+            <p>Nem tudom mit tartogat nekünk a jövő, de azt tudom hogy veled szeretném meg élni. Szeretnék még rengeteg közös képet, hosszú beszélgetéseket, összebújós estéket, sok hülyeséget, nevetéseket és olyan pillanatokat amikre majd évekkel később is mosolyogva gondolunk vissza.</p>
+
+            <p>Köszönöm hogy az életem része vagy, hogy ennyi szép érzést adtál nekem.</p>
+
+            <p class="final-love-line"><strong>Szeretlek. És alig várom mindazt ami még előttünk áll.</strong> ♡</p>
+
+        </div>
+
+        <div class="final-heart">♥</div>
+
+        <div class="final-letter-bottom">
+            WITH LOVE, ALWAYS ♡
+        </div>
+
+    </div>
+
+    <div class="final-navigation">
+        <button class="back-button finish-back-button" type="button">
+            ← Vissza
+        </button>
+    </div>
+
+</section>
+
+
+
+
+<script src="script.js"></script>
+
+
+
+</div>
+
+<script>
+    // IDE írd a saját jelszavadat az idézőjelek közé.
+    const correctPassword = "szeretlek00";
+
+    const passwordForm = document.getElementById("password-form");
+    const passwordInput = document.getElementById("password-input");
+    const passwordScreen = document.getElementById("password-screen");
+    const protectedContent = document.getElementById("protected-content");
+    const passwordError = document.getElementById("password-error");
+
+    passwordForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (passwordInput.value === correctPassword) {
+            passwordScreen.style.display = "none";
+            protectedContent.style.display = "block";
+            sessionStorage.setItem("website-unlocked", "yes");
+        } else {
+            passwordError.textContent = "Nem jó a jelszó. Próbáld újra! ♡";
+            passwordInput.value = "";
+            passwordInput.focus();
+        }
+    });
+
+    // Ugyanabban a böngészőfül-munkamenetben nem kell újra beírni.
+    if (sessionStorage.getItem("website-unlocked") === "yes") {
+        passwordScreen.style.display = "none";
+        protectedContent.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
